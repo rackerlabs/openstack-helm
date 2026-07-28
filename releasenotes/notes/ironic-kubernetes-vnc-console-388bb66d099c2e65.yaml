@@ -1,0 +1,14 @@
+---
+ironic:
+  - |
+    Complete the Kubernetes-backed Ironic graphical console path. The chart
+    can now provide ``kubectl`` to the conductor, render a namespace-aware
+    console Pod template, stage noVNC web assets, and configure the public
+    console URL from the ``baremetal_vnc_proxy`` endpoint.
+
+    The feature remains disabled by default. Operators must enable the Ironic
+    ``[vnc]`` configuration, select a console image, add the graphical console
+    interface to ``[DEFAULT] enabled_console_interfaces``, enable the noVNC and
+    console RBAC manifests, and expose the noVNC service through the desired
+    endpoint or ``extraObjects`` configuration.
+...

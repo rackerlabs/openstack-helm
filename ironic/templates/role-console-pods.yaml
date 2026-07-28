@@ -21,8 +21,8 @@ metadata:
 rules:
   - apiGroups: [""]
     resources: ["pods"]
-    verbs: ["create", "delete", "patch"]
+    verbs: ["create", "delete", "deletecollection", "get", "patch"]
   - apiGroups: [""]
     resources: ["secrets"]
-    verbs: ["create", "delete", "get", "list", "patch"]
+    verbs: ["create", "delete", "deletecollection", "get", "list", "patch"]
 {{- end }}

@@ -47,7 +47,9 @@ images:
     rabbit_init: docker.io/rabbitmq:3.13-management
     ironic_api: quay.io/airshipit/ironic:2026.1-ubuntu_noble
     ironic_conductor: quay.io/airshipit/ironic:2026.1-ubuntu_noble
+    ironic_kubectl: quay.io/airshipit/ceph-config-helper:latest-ubuntu_jammy
     ironic_novncproxy: quay.io/airshipit/ironic:2026.1-ubuntu_noble
+    ironic_novncproxy_assets: quay.io/airshipit/nova:2026.1-ubuntu_noble
     ironic_pxe: quay.io/airshipit/ironic:2026.1-ubuntu_noble
     ironic_pxe_init: quay.io/airshipit/ironic:2026.1-ubuntu_noble
     ironic_pxe_http: docker.io/nginx:1.29.8
@@ -156,6 +158,16 @@ conf:
       send_service_user_token: true
     swift:
       auth_url: null
+    vnc:
+      enabled: false
+      host_ip: 0.0.0.0
+      port: 6090
+      public_url: null
+      novnc_web: /usr/share/novnc
+      container_provider: kubernetes
+      console_image: null
+      kubernetes_container_template: /etc/ironic/ironic-console-pod.yaml
+      kubernetes_pod_timeout: 120
     oslo_policy:
       policy_file: /etc/ironic/policy.yaml
     oslo_concurrency:
@@ -758,6 +770,21 @@ pod:
         - key: node-role.kubernetes.io/control-plane
           operator: Exists
           effect: NoSchedule
+  probes:
+    novncproxy:
+      default:
+        liveness:
+          enabled: true
+          params:
+            initialDelaySeconds: 30
+            periodSeconds: 60
+            timeoutSeconds: 15
+        readiness:
+          enabled: true
+          params:
+            initialDelaySeconds: 30
+            periodSeconds: 60
+            timeoutSeconds: 15
   mounts:
     ironic_api:
       init_container: null
